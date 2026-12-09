@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Application rules
+- Use an opaque HttpOnly browser capability, hashed server-side, to isolate MVP workspaces without account sign-in; never expose the capability or allow direct public table access.
+- Keep orchestration transitions in a pure typed module and commit run state, artifacts, and logs atomically with optimistic revisions; this prevents duplicate or conflicting simulation steps.
+- Treat all execution as a deterministic simulation and advance it only while the dashboard is open; no code runner, external deployment, or model connection is implied.
+- Keep shared application navigation in an application shell and give each content screen its own route and metadata; this keeps the dashboard navigable and shareable.
