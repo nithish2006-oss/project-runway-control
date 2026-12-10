@@ -102,6 +102,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
   }),
   shellComponent: RootShell,
   component: RootComponent,
+  pendingComponent: () => <div role="status" className="flex min-h-screen items-center justify-center bg-background text-muted-foreground">Loading AutoDev AI workspace…</div>,
   notFoundComponent: NotFoundComponent,
   errorComponent: ErrorComponent,
 });

@@ -40,9 +40,9 @@ export const startRun = createServerFn({ method: 'POST' }).inputValidator(z.obje
   const settingsResult = await db.from('workspace_settings').select('config').eq('workspace_key', key).maybeSingle(); check(settingsResult.error);
   const settings = { ...defaultSettings, ...(settingsResult.data?.config as unknown as Settings ?? {}) };
   const state = newRun((project.data.preferences as unknown as Preferences).scenario, settings);
-  const result = await db.from('runs').insert({ project_id: project.data.id, state: state as unknown as NonNullable<Json> }).select('id').single();
+  const result = await db.rpc('start_simulation', { p_project_id: project.data.id, p_workspace_key: key, p_state: state as unknown as Json });
   if (result.error?.code === '23505') throw new Error('This project already has an active run.'); check(result.error); if (!result.data) throw new Error('Run could not be started.');
-  const log = await db.from('activity_logs').insert({ run_id: result.data.id, agent: 'Project Manager', event: 'Simulation started', severity: 'info', details: 'Deterministic demo orchestration. No real model, code execution, or deployment. Advances while the dashboard is open.' }); check(log.error); return result.data;
+  return { id: result.data };
 });
 export const updateRun = createServerFn({ method: 'POST' }).inputValidator(z.object({ runId: z.uuid(), action: z.enum(['tick', 'pause', 'resume', 'retry', 'approve']), stage: z.enum(stageKeys).optional() })).handler(async ({ data }) => {
   const { db, key } = await workspace();

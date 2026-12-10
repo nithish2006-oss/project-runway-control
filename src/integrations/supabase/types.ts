@@ -235,6 +235,10 @@ export type Database = {
         }
         Returns: boolean
       }
+      start_simulation: {
+        Args: { p_project_id: string; p_state: Json; p_workspace_key: string }
+        Returns: string
+      }
     }
     Enums: {
       [_ in never]: never

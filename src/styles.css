@@ -61,7 +61,10 @@
 .profile { border-top: 1px solid var(--border); padding: 18px 7px 0; display: flex; align-items: center; gap: 10px; }
 .profile-avatar { width: 31px; height: 31px; border-radius: 50%; background: var(--accent); display: grid; place-items: center; font-size: 11px; }
 .app-header { height: 72px; border-bottom: 1px solid var(--border); padding: 0 35px; display: flex; justify-content: space-between; align-items: center; gap: 16px; background: var(--background); }
-.breadcrumb { display: flex; align-items: center; gap: 12px; font-size: 12px; }
+.breadcrumb { display: flex; align-items: center; gap: 12px; font-size: 12px; min-width: 0; }
+.breadcrumb > button, .breadcrumb > svg { flex-shrink: 0; }
+.breadcrumb > span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.app-header > div:last-child { flex-shrink: 0; }
 .app-content { padding: 32px 35px 36px; max-width: 1570px; margin: auto; }
 .page-title-row { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 27px; }
 .page-title { font-size: 27px; line-height: 1.3; font-weight: 700; }

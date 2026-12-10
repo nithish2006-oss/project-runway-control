@@ -8,6 +8,13 @@
       "when": 1796840572906,
       "tag": "0000_autodev_workspace",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796885847324,
+      "tag": "0001_atomic_simulation_start",
+      "breakpoints": true
     }
   ]
 }

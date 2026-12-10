@@ -30,7 +30,7 @@ function deliverable(key: StageKey, name: string, description: string, state: Ru
     testing: `## Simulated acceptance tests\n${requirements.map(r => `- ${state.testsPassed ? 'PASS' : 'CHECK'}: ${r}`).join('\n')}\n\nResult: ${state.testsPassed ? '12 passed, 0 failed' : '11 passed, 1 failed'} (deterministic scenario, not an executed test suite).\n${state.testsPassed ? 'Release test gate is satisfied for simulation only.' : 'Boundary validation defect requires a repair and retest.'}`,
     debugging: `## Repair attempt ${state.repairs}\nRoot cause (simulated): a boundary validation condition rejected a valid value.\nProposed repair: normalize inputs before checking bounds; add an edge-case test.\nHandoff: QA retest.\nNo source code was changed or executed.`,
     deployment: '## Release verification\n- Simulated tests passed\n- Planning artifacts available\n- External runtime: NOT CONNECTED\n- Deployment provider: NOT CONNECTED\n- Live URL: NONE\n\nSimulation verification complete. No application was deployed.',
-    report: `## Completion report\n### Requirements covered in planning\n${requirements.map(r => '- ' + r).join('\n')}\n\n### Test summary\n12 simulated checks passed; ${state.repairs} repair attempt(s). No real tests executed.\n\n### Unresolved issues\nGenerated plans require engineering implementation, real testing, provider credentials, and security review.\n\n### Deployment status\nSimulation verified. NOT DEPLOYED. No external infrastructure was provisioned.`,
+    report: `## ${state.status === 'needs_attention' ? 'Incomplete run report' : 'Completion report'}\n### Requirements covered in planning\n${requirements.map(r => '- ' + r).join('\n')}\n\n### Test summary\n${state.testsPassed ? '12 simulated checks passed' : state.stages.testing.status === 'failed' ? '11 simulated checks passed, 1 failed' : 'Tests not completed'}; ${state.repairs} repair attempt(s). No real tests executed.\n\n### Unresolved issues\n${stageKeys.filter(k => state.stages[k].status === 'failed').map(k => `${stageNames[k]}: ${state.stages[k].summary}`).join('\n')}\nGenerated plans require engineering implementation, real testing, provider credentials, and security review.\n\n### Deployment status\n${state.status === 'needs_attention' ? 'Release blocked.' : 'Simulation verified.'} NOT DEPLOYED. No external infrastructure was provisioned.`,
   };
   return { stage: key, name: `${key === 'report' ? 'completion-report' : key === 'testing' ? `test-results-${state.repairs}` : key === 'debugging' ? `repair-${state.repairs}` : key}.md`, content: heading + bodies[key] };
 }
@@ -70,6 +70,7 @@ export function advanceRun(input: RunState, name: string, description: string, n
     } else if (key === 'deployment') begin('report');
     else if (key === 'report') { state.status = 'completed'; emit('report', 'Run completed', 'success', 'Planning artifacts and final report are ready. No real application was deployed.'); }
   }
+  if (state.status === 'needs_attention') artifacts.push(deliverable('report', name, description, state));
   state.updatedAt = now; return { state, logs, artifacts };
 }
 export function controlRun(input: RunState, action: 'pause' | 'resume' | 'retry' | 'approve', stageKey?: StageKey, now = Date.now()): Transition {
