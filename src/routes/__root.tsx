@@ -84,10 +84,18 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "AutoDev AI — Engineering Control Center" },
-      { name: "description", content: "A multi-agent engineering workspace for saved projects and honest simulated orchestration." },
+      {
+        name: "description",
+        content:
+          "A multi-agent engineering workspace for saved projects and honest simulated orchestration.",
+      },
       { name: "author", content: "AutoDev AI" },
       { property: "og:title", content: "AutoDev AI — Engineering Control Center" },
-      { property: "og:description", content: "A multi-agent engineering workspace for saved projects and honest simulated orchestration." },
+      {
+        property: "og:description",
+        content:
+          "A multi-agent engineering workspace for saved projects and honest simulated orchestration.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -97,12 +105,22 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         href: appCss,
       },
       { rel: "icon", href: "/autodev-mark.svg", type: "image/svg+xml" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600;650;700;750;800&display=swap" },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600;650;700;750;800&display=swap",
+      },
     ],
   }),
   shellComponent: RootShell,
   component: RootComponent,
-  pendingComponent: () => <div role="status" className="flex min-h-screen items-center justify-center bg-background text-muted-foreground">Loading AutoDev AI workspace…</div>,
+  pendingComponent: () => (
+    <div
+      role="status"
+      className="flex min-h-screen items-center justify-center bg-background text-muted-foreground"
+    >
+      Loading AutoDev AI workspace…
+    </div>
+  ),
   notFoundComponent: NotFoundComponent,
   errorComponent: ErrorComponent,
 });

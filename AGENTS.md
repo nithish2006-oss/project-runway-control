@@ -34,3 +34,4 @@ use the editor.
 - Start runs and their first logs in one database function; keep orchestration transitions in a pure typed module and commit run state, artifacts, and logs atomically with optimistic revisions; this prevents duplicate or conflicting simulation steps.
 - Treat all execution as a deterministic simulation and advance it only while the dashboard is open; no code runner, external deployment, or model connection is implied.
 - Keep shared application navigation in an application shell and give each content screen its own route and metadata; this keeps the dashboard navigable and shareable.
+- Keep generated Cloud integration files unchanged; exclude only their generated formatting from lint, while retaining semantic lint checks, because Lovable owns those files.
