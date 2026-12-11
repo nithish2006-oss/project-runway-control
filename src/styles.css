@@ -152,6 +152,9 @@
 .agent-details { display: grid; gap: 15px; margin-top: 19px; }
 .settings-row { border-bottom: 1px solid var(--border); padding: 21px 0; display: flex; justify-content: space-between; gap: 24px; align-items: center; }
 .settings-row:last-child { border-bottom: 0; }
+.settings-row > div { min-width: 0; }
+.settings-row input.field { width: 80px; }
+.settings-row > .status-badge { flex-shrink: 0; }
 .mobile-close { display: none; }
 .spin { animation: spin 1.5s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
